@@ -15,8 +15,14 @@ cmake ${CMAKE_ARGS} \
 
 cmake --build build
 
+CTEST_EXCLUDE=""
+if [[ "${OSX_ARCH}" = "x86_64" ]]; then
+    # See https://github.com/libgeos/geos/issues/930
+    CTEST_EXCLUDE="--exclude-regex unit-geom-Envelope"
+fi
+
 if [[ "${CONDA_BUILD_CROSS_COMPILATION}" != "1" ]]; then
-    ctest --test-dir build --output-on-failure
+    ctest --test-dir build --output-on-failure ${CTEST_EXCLUDE}
 fi
 
 cmake --install build
